@@ -8,7 +8,7 @@ image:
 httpInfo:
   name: http
   port: 8080
-  nodePort: 30081
+  nodePort: 30080
   endpoint: "/demo/"
   
 probesInfo:
