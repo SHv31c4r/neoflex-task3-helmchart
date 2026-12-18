@@ -1,5 +1,5 @@
 appName: neoflex-app-ber
-replicas: 1
+replicas: 2
 
 image:
   name: shv31c4r/neoflex-task3
