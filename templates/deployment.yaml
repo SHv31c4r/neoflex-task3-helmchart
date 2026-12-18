@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Values.appName }}-deployment"
+  namespace: "{{ .Values.namespace }}"
+  labels:
+    app: "{{ .Values.appName }}"
+    type: deployment
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: "{{ .Values.appName }}"
+      type: pod
+  template:
+    metadata:
+      labels:
+        app: "{{ .Values.appName }}"
+        type: pod
+    spec:
+      containers:
+      - name: neoflex-task1
+        image: "{{ .Values.image.name}}:{{ .Values.image.versionTag }}"
+        {{- if .Values.configMapData }}
+        envFrom:
+          - configMapRef:
+              name: "{{ .Values.appName }}-configmap"
+        {{- end }}
+        ports:
+          - name: "{{ .Values.httpInfo.name }}"
+            containerPort: {{ .Values.httpInfo.port }}
+        livenessProbe:
+          httpGet:
+            path: {{.Values.httpInfo.endpoint | quote }}
+            port: {{ .Values.httpInfo.port }}
+          {{- if .Values.probesInfo.liveness }}
+          {{- toYaml .Values.probesInfo.liveness | nindent 10 }}
+          {{- end }}
+        readinessProbe:
+          httpGet:
+            path: {{ .Values.httpInfo.endpoint | quote }}
+            port: {{ .Values.httpInfo.port }}
+          {{- if .Values.probesInfo.readiness }}
+          {{- toYaml .Values.probesInfo.readiness | nindent 10 }}
+          {{- end }}

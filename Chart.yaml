@@ -1,0 +1,6 @@
+apiVersion: v2
+name: neoflex-part2
+description: "Helm chart for practice in neoflex" 
+type: application
+version: 1.0.0
+appVersion: "babyfox"

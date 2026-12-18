@@ -1,0 +1,15 @@
+{{- if .Values.configMapData }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ .Values.appName }}-configmap"
+  namespace: "{{ .Values.namespace }}"
+  labels:
+    app: "{{ .Values.appName}}"
+    type: configmap
+data:
+  {{- range $key, $value := .Values.configMapData }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+{{- end }}
+

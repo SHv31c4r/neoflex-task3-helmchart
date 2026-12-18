@@ -1,0 +1,29 @@
+appName: neoflex-app-ber
+namespace: neoflex-task2
+replicas: 1
+
+image:
+  name: shv31c4r/neoflex-task3
+  versionTag: slim
+
+httpInfo:
+  name: http
+  port: 8080
+  nodePort: 30081
+  endpoint: "/demo/"
+  
+probesInfo:
+  readiness:
+    initialDelaySeconds: 40
+    periodSeconds: 5
+    timeoutSeconds: 5
+    failureThreshold: 3
+  liveness:
+    periodSeconds: 30
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+configMapData:
+  APP_ENV: "dev"
+  APP_AUTHOR: "egor"
+  APP_TIMEZONE: "UTC+3"
